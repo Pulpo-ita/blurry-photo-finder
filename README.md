@@ -1,55 +1,58 @@
-# Blurry Photo Finder (Trova Sfocate)
+# Blurry Photo Finder
 
-Strumenti per **riconoscere, mettere da parte e migliorare le foto sfocate**,
-pensati per chi scarica le foto dalla scheda SD della fotocamera sul Mac
-(e per chi scatta con l'iPhone). Nati per la fotografia sportiva (mountain bike,
-calcio), funzionano con qualsiasi foto JPEG.
+**English** · [Italiano](README.it.md)
 
-**Gli originali non vengono mai cancellati né modificati**: le foto sfocate
-vengono solo spostate in una cartella da rivedere, e ogni ritocco produce una
-copia nuova alla stessa risoluzione, con gli stessi dati EXIF e lo stesso
-profilo colore.
+Tools to **detect, set aside and improve blurry photos**, built for people who
+copy photos from their camera's SD card to a Mac (and for iPhone shooters).
+Designed with sports photography in mind (mountain biking, football), they work
+with any JPEG photo.
 
-![Esempio prima e dopo](esempio_prima_dopo.jpg)
+**Originals are never deleted or modified**: blurry photos are only moved to a
+folder for review, and every edit produces a new copy at the same resolution,
+with the same EXIF data and the same color profile.
 
-## Cosa contiene
+> The user interface, the program messages and the detailed guides
+> (`*_LEGGIMI.md`) are in Italian.
 
-| Strumento | Cosa fa | Come si avvia |
+![Before and after example](esempio_prima_dopo.jpg)
+
+## What's inside
+
+| Tool | What it does | How to launch |
 |---|---|---|
-| **Trova sfocate** (`trova_sfocate.py`) | Dà a ogni foto un punteggio di nitidezza e sposta le sfocate in `Sfocate_da_rivedere`. Scrive un rapporto CSV. Opzionale: copie ritoccate (bianco, esposizione, contrasto, nitidezza) in `Migliorate`. | `Avvia_Trova_Sfocate.command` |
-| **Volti sfocati** (`volti_sfocati.py`) | Misura la nitidezza solo sui volti in primo piano: scarta le foto con il soggetto fuori fuoco anche se lo sfondo è nitido. Di default fa solo una prova (dry run). | `Avvia_Volti_Sfocati.command` |
-| **Riduci sfocatura** (`riduci_sfocatura.py`) | Rende meno sfocate le foto leggermente fuori fuoco (deconvoluzione Richardson-Lucy), copie in `Meno_sfocate`. | `Avvia_Riduci_Sfocatura.command` |
-| **App grafica** (`app_riduci_sfocatura.py` + `stili.py`) | App nel browser, ma tutta in locale: riduzione della sfocatura su tante foto insieme (due metodi veloci o AI con NAFNet), 17 stili fotografici tipo Lightroom (anche per sport), anteprima prima/dopo, esportazione JPEG/TIFF e ZIP. | `Avvia_App_Sfocatura.command` |
-| **App iPhone "Scatto nitido"** (`iphone/`) | Pagina web che gira tutta sul telefono: punteggio di nitidezza, controllo dei volti, riduzione della sfocatura e stili, salvataggio di una copia in piena qualità. | apri `iphone/index.html` nel browser |
+| **Find blurry** (`trova_sfocate.py`) | Gives each photo a sharpness score and moves the blurry ones to `Sfocate_da_rivedere`. Writes a CSV report. Optional: retouched copies (white balance, exposure, contrast, sharpening) in `Migliorate`. | `Avvia_Trova_Sfocate.command` |
+| **Blurry faces** (`volti_sfocati.py`) | Measures sharpness only on faces in the foreground: rejects photos where the subject is out of focus even if the background is sharp. Dry run by default. | `Avvia_Volti_Sfocati.command` |
+| **Reduce blur** (`riduci_sfocatura.py`) | Makes slightly out-of-focus photos sharper (Richardson-Lucy deconvolution), copies in `Meno_sfocate`. | `Avvia_Riduci_Sfocatura.command` |
+| **Desktop app** (`app_riduci_sfocatura.py` + `stili.py`) | Runs in the browser but entirely on your Mac: batch blur reduction (two fast methods or AI with NAFNet), 17 Lightroom-style photo styles (including sports ones), before/after preview, JPEG/TIFF export and ZIP. | `Avvia_App_Sfocatura.command` |
+| **iPhone app "Scatto nitido"** (`iphone/`) | Web page that runs entirely on the phone: sharpness score, face check, blur reduction and styles, saves a full-quality copy. | open `iphone/index.html` in the browser |
 
-Istruzioni dettagliate, in linguaggio semplice:
-[LEGGIMI.md](LEGGIMI.md) (Trova sfocate) ·
+Detailed step-by-step guides (in Italian):
+[LEGGIMI.md](LEGGIMI.md) (Find blurry) ·
 [VOLTI_LEGGIMI.md](VOLTI_LEGGIMI.md) ·
 [MENO_SFOCATE_LEGGIMI.md](MENO_SFOCATE_LEGGIMI.md) ·
-[APP_LEGGIMI.md](APP_LEGGIMI.md) (app grafica e stili).
+[APP_LEGGIMI.md](APP_LEGGIMI.md) (desktop app and styles).
 
-## Installazione
+## Installation
 
-### Modo semplice (Mac)
+### Easy way (Mac)
 
-1. Scarica il repository (pulsante verde **Code → Download ZIP**) ed estrailo.
-2. Controlla di avere **Python 3.10 o più recente**: nel Terminale scrivi
-   `python3 --version`. Se manca, installalo da <https://www.python.org/downloads/>.
-3. **Clic destro** sul file `.command` dello strumento che vuoi usare →
-   **Apri** → conferma **Apri** (serve solo la prima volta).
+1. Download the repository (green **Code → Download ZIP** button) and unzip it.
+2. Make sure you have **Python 3.10 or newer**: in Terminal type
+   `python3 --version`. If it's missing, install it from <https://www.python.org/downloads/>.
+3. **Right-click** the `.command` file of the tool you want → **Open** →
+   confirm **Open** (only needed the first time).
 
-Al primo avvio ogni launcher crea da solo un ambiente Python separato
-(`.venv`, oppure `.venv_app` per l'app grafica) e installa i componenti che
-servono. Per l'app grafica sono circa 1 GB (PyTorch), 5-10 minuti; le volte
-dopo parte in pochi secondi.
+On first launch each launcher creates its own Python environment (`.venv`, or
+`.venv_app` for the desktop app) and installs what it needs. The desktop app
+needs about 1 GB (PyTorch), 5-10 minutes; after that it starts in a few seconds.
 
-Se il Mac dice "permesso negato":
+If macOS says "permission denied":
 
 ```bash
 chmod +x Avvia_*.command
 ```
 
-### Da Terminale
+### From Terminal
 
 ```bash
 git clone https://github.com/Pulpo-ita/blurry-photo-finder.git
@@ -59,61 +62,61 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Poi, per esempio:
+Then, for example:
 
 ```bash
-python3 trova_sfocate.py ~/Pictures/Gara --prova       # solo elenco, non sposta niente
-python3 trova_sfocate.py ~/Pictures/Gara --soglia 80   # sposta le sfocate
-python3 trova_sfocate.py ~/Pictures/Gara --ripristina  # rimette a posto
-python3 volti_sfocati.py ~/Pictures/Gara --soglia 60   # controllo sui volti (dry run)
-python3 riduci_sfocatura.py ~/Pictures/Gara --forza media
-python3 app_riduci_sfocatura.py                        # app grafica nel browser
+python3 trova_sfocate.py ~/Pictures/Race --prova       # list only, moves nothing
+python3 trova_sfocate.py ~/Pictures/Race --soglia 80   # move blurry photos (threshold 80)
+python3 trova_sfocate.py ~/Pictures/Race --ripristina  # put them back
+python3 volti_sfocati.py ~/Pictures/Race --soglia 60   # face check (dry run)
+python3 riduci_sfocatura.py ~/Pictures/Race --forza media
+python3 app_riduci_sfocatura.py                        # desktop app in the browser
 ```
 
-Se ti servono solo gli strumenti da riga di comando, bastano
-`pip install pillow numpy scipy "opencv-python-headless>=4.8,<5"`.
+If you only need the command-line tools,
+`pip install pillow numpy scipy "opencv-python-headless>=4.8,<5"` is enough.
 
-### App iPhone
+### iPhone app
 
-La cartella `iphone/` è una pagina web statica: si può pubblicare su qualsiasi
-hosting statico (per esempio GitHub Pages) e aprire da Safari. Le foto restano
-sul telefono; servono Internet solo per caricare i font e la libreria dei volti
-(face-api, da jsDelivr).
+The `iphone/` folder is a static web page: you can publish it on any static
+host (for example GitHub Pages) and open it in Safari. Photos stay on the
+phone; Internet is only needed to load the fonts and the face library
+(face-api, from jsDelivr).
 
-## Come funziona il punteggio di nitidezza
+## How the sharpness score works
 
-1. La foto viene ridotta a una dimensione standard (1600 px), così il risultato
-   non dipende dai megapixel della fotocamera.
-2. Viene divisa in una griglia di 8×8 zone e in ogni zona si misura la
-   **varianza del Laplaciano** (quanti contorni netti ci sono).
-3. Il punteggio è la media delle **4 zone più nitide**: un ritratto con il
-   soggetto a fuoco e lo sfondo volutamente sfocato non viene scartato.
+1. The photo is resized to a standard size (1600 px), so the result doesn't
+   depend on the camera's megapixels.
+2. It is split into an 8×8 grid, and in each cell the **variance of the
+   Laplacian** is measured (how many sharp edges there are).
+3. The score is the average of the **4 sharpest cells**: a portrait with the
+   subject in focus and an intentionally blurred background is not rejected.
 
-Soglia predefinita: **100** (60 per i volti). Va calibrata sulla propria
-fotocamera: il rapporto CSV aiuta a scegliere il valore giusto.
+Default threshold: **100** (60 for faces). Calibrate it for your camera: the
+CSV report helps you pick the right value.
 
-## Stack
+## Tech stack
 
 - **Python 3.10+**
-- **Pillow** e **NumPy**: lettura/scrittura JPEG e TIFF con EXIF e profilo ICC,
-  calcolo del punteggio, ritocco automatico
-- **SciPy**: deconvoluzione Richardson-Lucy, filtri per gli stili
-- **OpenCV 4.x**: rilevamento volti (Haar Cascade), maschera di contrasto multi-scala
-- **Gradio**: interfaccia grafica nel browser (in locale)
-- **PyTorch** + **NAFNet** (Chen et al., ECCV 2022, pesi `NAFNet-REDS-width64`):
-  riduzione della sfocatura con l'AI, su chip Apple (MPS) o processore
-- **App iPhone**: HTML/CSS/JavaScript senza build, Canvas API,
+- **Pillow** and **NumPy**: JPEG/TIFF read and write with EXIF and ICC
+  profile, scoring, automatic retouching
+- **SciPy**: Richardson-Lucy deconvolution, filters for the styles
+- **OpenCV 4.x**: face detection (Haar Cascade), multi-scale unsharp mask
+- **Gradio**: browser-based user interface (runs locally)
+- **PyTorch** + **NAFNet** (Chen et al., ECCV 2022, `NAFNet-REDS-width64`
+  weights): AI deblurring, on Apple silicon (MPS) or CPU
+- **iPhone app**: plain HTML/CSS/JavaScript with no build step, Canvas API,
   [face-api](https://github.com/vladmandic/face-api) (Tiny Face Detector),
-  [jpeg-js](https://github.com/jpeg-js/jpeg-js) per JPEG in piena qualità
-- Launcher **`.command`** (script shell per macOS) che preparano da soli
-  l'ambiente virtuale
+  [jpeg-js](https://github.com/jpeg-js/jpeg-js) for full-quality JPEG
+- **`.command`** launchers (macOS shell scripts) that set up the virtual
+  environment automatically
 
-## Limiti
+## Limitations
 
-- Legge solo JPEG (niente RAW).
-- Foto con pochi dettagli (cielo, nebbia, notturni) possono avere punteggi
-  bassi anche se sono a fuoco.
-- La riduzione della sfocatura funziona bene sulla sfocatura lieve; il mosso
-  forte non si recupera davvero.
-- L'app iPhone non può cancellare foto dal Rullino: indica quali sono sfocate,
-  poi le cancelli tu dall'app Foto.
+- JPEG only (no RAW).
+- Photos with little detail (sky, fog, night shots) may score low even when
+  they are in focus.
+- Blur reduction works well on slight blur; strong motion blur can't really be
+  recovered.
+- The iPhone app can't delete photos from the Camera Roll: it shows which ones
+  are blurry, and you delete them from the Photos app.
