@@ -1,4 +1,4 @@
-# Trova Sfocate
+# Blurry Photo Finder (Trova Sfocate)
 
 Strumenti per **riconoscere, mettere da parte e migliorare le foto sfocate**,
 pensati per chi scarica le foto dalla scheda SD della fotocamera sul Mac
@@ -52,8 +52,8 @@ chmod +x Avvia_*.command
 ### Da Terminale
 
 ```bash
-git clone https://github.com/<tuo-utente>/trova-sfocate.git
-cd trova-sfocate
+git clone https://github.com/Pulpo-ita/blurry-photo-finder.git
+cd blurry-photo-finder
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
