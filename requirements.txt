@@ -1,0 +1,11 @@
+# Strumenti da riga di comando (trova_sfocate.py, riduci_sfocatura.py, stili.py)
+pillow
+numpy
+scipy
+
+# Volti sfocati (volti_sfocati.py) e app grafica: OpenCV 4.x (la 5 non ha gli Haar Cascade)
+opencv-python-headless>=4.8,<5
+
+# App grafica (app_riduci_sfocatura.py)
+gradio>=6
+torch

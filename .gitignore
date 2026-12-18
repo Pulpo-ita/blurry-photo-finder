@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Ambienti virtuali creati dai launcher .command
+.venv/
+.venv_app/
+venv/
+env/
+
+# Modello AI NAFNet (~260 MB, scaricato al primo uso)
+modelli/
+*.pth
+
+# Dati personali dell'utente e risultati delle elaborazioni
+stili_utente.json
+rapporto_nitidezza.csv
+rapporto_volti.csv
+Sfocate_da_rivedere/
+Migliorate/
+Meno_sfocate/
+Elaborate/
+
+# Pacchetto di distribuzione (si rigenera dai sorgenti)
+TrovaSfocate.zip
+
+# Gradio
+.gradio/
+flagged/
+
+# macOS ed editor
+.DS_Store
+._*
+.AppleDouble
+.idea/
+.vscode/
+*.swp
